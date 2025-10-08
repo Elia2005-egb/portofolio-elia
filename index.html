@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Elia Gustanail</title>
+  <style>
+    /* CSS BARU UNTUK LATAR BELAKANG & WARNA TEKS */
+    #pendidikan,
+    #certificates,
+    #projects,
+    #about,
+    #contact {
+        background-color: #455A64; /* Biru Abu-abu Tua */
+    }
+
+    /* Mengubah warna teks judul & paragraf utama menjadi putih */
+    #pendidikan .section-title,
+    #pendidikan .pendidikan-top p,
+    #projects .section-title,
+    #about .section-title,
+    #about .col-right h2,
+    #about .col-right p,
+    #about .skills-header,
+    #contact .section-title,
+    #certificates .certificate-header .section-title,
+    #certificates .certificate-header p {
+      color: white;
+    }
+
+    /* Mengubah warna sub-judul (achievements, my work) */
+    #certificates .certificate-subtitle,
+    #projects .projects-subtitle {
+      color: #FFCC80; /* Oranye muda */
+    }
+
+    /* Mengubah warna span pada judul-judul section */
+    .section-title span {
+      color: #FFCC80;
+    }
+
+    /* Menyesuaikan tombol CTA di bagian About */
+    #about .col-right .cta {
+      color: white;
+      border-color: white;
+    }
+    #about .col-right .cta:hover {
+      background-color: crimson;
+      border-color: crimson;
+    }
+    
+    /* Menyesuaikan kartu kontak */
+    #contact .contact-item {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: none;
+    }
+    #contact .contact-info h1, #contact .contact-info h2 {
+        color: white;
+    }
+
+
+    /* CSS Kustom untuk Bagian Pendidikan */
+    #pendidikan .pendidikan-top {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    #pendidikan .pendidikan-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 50px;
+    }
+
+    #pendidikan .pendidikan-item {
+      flex-basis: 80%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      flex-direction: column;
+      padding: 30px;
+      border-radius: 10px;
+      background-color: #2c3e50;
+      margin: 10px 5%;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      color: white;
+      box-shadow: 0px 0px 18px 0 #0000002c;
+    }
+
+    #pendidikan .pendidikan-item .icon {
+      height: 200px;
+      width: 100%;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border-radius: 5px;
+    }
+    
+    #pendidikan .pendidikan-item .icon a {
+        display: block;
+        height: 100%;
+        width: 100%;
+    }
+
+    #pendidikan .pendidikan-item .icon img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+
+    #pendidikan .pendidikan-item h2 {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    #pendidikan .pendidikan-item p {
+      color: white;
+      text-align: left;
+      line-height: 1.8rem;
+    }
+    
+    /* CSS Kustom untuk Bagian Skills */
+    #about .skills-section {
+        margin-top: 30px;
+    }
+    #about .skills-header {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: .1rem;
+    }
+    #about .skills-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+    #about .skill-item {
+        background-color: #f0f0f0;
+        color: #333;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 1.4rem;
+        font-weight: 500;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    /* CSS agar gambar proyek bisa diklik */
+    #projects .project-img a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    /* CSS untuk link detail proyek */
+    #projects .project-info .project-link {
+        display: inline-block;
+        margin-top: 15px;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #ffffff;
+        text-decoration: underline;
+        transition: color 0.3s ease;
+    }
+    #projects .project-info .project-link:hover {
+        color: crimson;
+    }
+
+    /* CSS untuk Sertifikat */
+    #certificates .certificates.container {
+        flex-direction: column;
+        padding: 100px 20px;
+    }
+    #certificates .certificate-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    #certificates .certificate-header .section-title {
+        font-size: 4rem;
+        font-weight: 700;
+        text-transform: capitalize;
+    }
+
+    #certificates .certificate-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    #certificates .certificate-item {
+      flex: 1 1 300px;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease-in-out;
+      overflow: hidden;
+    }
+    #certificates .certificate-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0px 12px 35px rgba(0, 0, 0, 0.12);
+    }
+    #certificates .certificate-img {
+        width: 100%;
+        height: 220px;
+        display: block;
+    }
+    #certificates .certificate-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    #certificates .certificate-item:hover .certificate-img img {
+        transform: scale(1.05);
+    }
+    #certificates .certificate-info {
+        padding: 25px;
+    }
+    #certificates .certificate-item h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    #certificates .certificate-item p {
+        font-size: 1.4rem;
+        color: #555;
+        line-height: 1.6;
+    }
+    /* CSS baru untuk Contact Info */
+    #contact .contact-item a {
+        text-decoration: none;
+        display: contents;
+    }
+    /* CSS Baru untuk Ikon Sosial Media di Footer */
+    #footer .social-item a {
+      height: 50px;
+      width: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      border: 2px solid white;
+      transition: background-color 0.3s ease;
+    }
+    #footer .social-item a:hover {
+      background-color: crimson;
+      border-color: crimson;
+    }
+    #footer .social-item img {
+      height: 100%; /* Ukuran disesuaikan agar pas */
+      width: 100%;
+      object-fit: cover; /* Gunakan cover agar mengisi lingkaran */
+      border-radius: 50%; /* Membuat gambar menjadi lingkaran */
+    }
+
+    /* CSS untuk Hero Section dengan Foto */
+    #hero .hero-img {
+      width: 300px;
+      height: 300px;
+      margin-top: 50px;
+    }
+    #hero .hero-img img {
+      border-radius: 50%;
+      border: 10px solid crimson;
+    }
+
+
+    /* Media Query */
+    @media only screen and (min-width: 768px) {
+      /* Tata letak Hero Section di layar besar */
+      #hero .hero {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #hero .hero-info {
+        flex: 1;
+      }
+      #hero .hero-img {
+        flex-basis: 400px;
+        height: 400px;
+        margin-top: 0;
+      }
+
+      #pendidikan .pendidikan-item {
+        flex-basis: 40%;
+        margin: 1.5%;
+      }
+      #about .skills-container {
+        justify-content: flex-start;
+      }
+      #contact .contact-items {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      #contact .contact-item {
+          width: 45%;
+      }
+    }
+    @media only screen and (min-width: 1200px) {
+      #contact .contact-item {
+          width: 30%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  
+<section id="header">
+    <div class="header container">
+      <div class="nav-bar">
+        <div class="brand">
+          <a href="#hero">
+            <h1><span>E</span>lia <span>B</span>ukit</h1>
+          </a>
+        </div>
+        <div class="nav-list">
+          <div class="hamburger">
+            <div class="bar"></div>
+          </div>
+          <ul>
+            <li><a href="#hero" data-after="Home">Home</a></li>
+            <li><a href="#pendidikan" data-after="Pendidikan">Pendidikan</a></li>
+            <li><a href="#certificates" data-after="Certificates">Certificates</a></li>
+            <li><a href="#projects" data-after="Projects">Projects</a></li>
+            <li><a href="#about" data-after="About">About</a></li>
+            <li><a href="#contact" data-after="Contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<section id="hero">
+    <div class="hero container">
+      <div class="hero-info">
+        <h1>Hello, <span></span></h1>
+        <h1>My Name is <span></span></h1>
+        <h1>Elia Gustanail Bukit <span></span></h1>
+        <a href="#projects" type="button" class="cta">Portfolio</a>
+      </div>
+      <div class="hero-img">
+        <img src="./img/hero-photo.jpg" alt="Foto Profil Elia Gustanail Bukit">
+      </div>
+    </div>
+  </section>
+  
+<section id="pendidikan">
+    <div class="pendidikan container">
+      <div class="pendidikan-top">
+        <h1 class="section-title">Pendi<span>di</span>kan</h1>
+      </div>
+      <div class="pendidikan-bottom">
+        
+<div class="pendidikan-item">
+          <div class="icon">
+            <a href="https://sekolah.data.kemendikdasmen.go.id/index.php/chome/profil/00fdfdd7-2ef5-e011-8000-878b84425c80" target="_blank" rel="noopener noreferrer">
+              <img src="./img/foto-sd.jpg" alt="Foto SD">
+            </a>
+          </div>
+          <h2>SD Negeri 1 Dokan (2012 - 2018)</h2>
+          <p>Perjalanan pendidikan saya dimulai di SD Negeri 1 Dokan. Selama enam tahun, saya membangun fondasi esensial dalam ilmu pengetahuan, literasi, dan aritmetika. Di sinilah rasa ingin tahu saya pertama kali tumbuh dan menjadi bekal utama untuk menempuh jenjang pendidikan selanjutnya.</p>
+        </div>
+        
+<div class="pendidikan-item">
+          <div class="icon">
+             <a href="https://referensi.data.kemendikdasmen.go.id/residu/home" target="_blank" rel="noopener noreferrer">
+              <img src="./img/foto-smp.jpg" alt="Foto SMP">
+            </a>
+          </div>
+          <h2>SMP Negeri 1 Merek (2018 - 2021)</h2>
+          <p>Melanjutkan ke jenjang menengah pertama di SMP Negeri 1 Merek. Di sini, saya mulai mengeksplorasi berbagai bidang studi yang lebih spesifik. Masa ini menjadi titik awal munculnya ketertarikan saya pada logika dan cara kerja teknologi dalam memecahkan masalah sehari-hari.</p>
+        </div>
+        
+<div class="pendidikan-item">
+          <div class="icon">
+             <a href="https://akupintar.id/sekolah/-/cari-sekolah/detail_sekolah/sma-negeri-1-tigapanah/83386916" target="_blank" rel="noopener noreferrer">
+              <img src="./img/foto-sma.jpg" alt="Foto SMA">
+            </a>
+          </div>
+          <h2>SMA Negeri 1 Tigapanah (2021 - 2024)</h2>
+          <p>Pendidikan saya berlanjut di SMA Negeri 1 Tigapanah dengan mengambil peminatan Ilmu Pengetahuan Alam (IPA). Fokus pada mata pelajaran seperti Matematika dan Fisika tidak hanya mempertajam kemampuan berpikir analitis dan problem-solving, tetapi juga memantapkan minat saya untuk berkarir di bidang yang memadukan logika dan teknologi.</p>
+        </div>
+        
+<div class="pendidikan-item">
+          <div class="icon">
+             <a href="https://undiksha.ac.id/" target="_blank" rel="noopener noreferrer">
+              <img src="./img/foto-kuliah.jpg" alt="Foto Kuliah">
+            </a>
+          </div>
+          <h2>Universitas Pendidikan Ganesha (2024 - Sekarang)</h2>
+          <p>Saat ini, saya adalah seorang mahasiswa aktif di program studi Sistem Informasi, Universitas Pendidikan Ganesha. Pilihan ini merupakan langkah sadar untuk mengubah minat saya menjadi keahlian profesional. Saya sedang mendalami bagaimana cara merancang, membangun, dan mengelola sistem informasi yang efisien dan inovatif untuk menjawab kebutuhan industri dan masyarakat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<section id="certificates">
+    <div class="certificates container">
+        <div class="certificate-header">
+            <p class="certificate-subtitle">Achievements</p>
+            <h1 class="section-title">My Certificates</h1>
+        </div>
+        <div class="certificate-bottom">
+            <div class="certificate-item">
+                <a href="https://www.dicoding.com/certificates/JMZVVDNNRZN9" target="_blank" rel="noopener noreferrer" class="certificate-img">
+                    <img src="./img/sertifikat-manajemen-proyek.jpg" alt="Sertifikat Manajemen Proyek">
+                </a>
+                <div class="certificate-info">
+                    <h2>Manajemen Proyek</h2>
+                    <p>Saya berhasil menyelesaikan kelas Belajar Dasar Manajemen Proyek di Dicoding pada 30 September 2025. Dalam kelas ini, saya mempelajari konsep dasar manajemen proyek, termasuk perencanaan, pengorganisasian, pengendalian, serta teknik pemantauan agar proyek dapat berjalan sesuai target. Sertifikat ini menjadi bukti kompetensi saya dalam memahami prinsip-prinsip dasar pengelolaan proyek.</p>
+                </div>
+            </div>
+            <div class="certificate-item">
+                <a href="https://www.dicoding.com/certificates/1RXYQ162QZVM" target="_blank" rel="noopener noreferrer" class="certificate-img">
+                    <img src="./img/sertifikat-pemrograman-c.jpg" alt="Sertifikat Pemrograman C">
+                </a>
+                <div class="certificate-info">
+                    <h2>Pemrograman C</h2>
+                    <p>Saya berhasil menyelesaikan kelas memulai Pemrograman Dengan C di Dicoding pada 30 September 2025. Kelas ini memberikan pemahaman mengenai dasar bahasa pemrograman C, mencakup sintaks dasar, struktur kontrol, fungsi, dan penerapan logika pemrograman. Sertifikat ini menjadi bukti kemampuan saya dalam menguasai fundamental pemrograman untuk pengembangan perangkat lunak.</p>
+                </div>
+            </div>
+            <div class="certificate-item">
+                <a href="https://www.dicoding.com/certificates/L4PQ2Q602ZO1" target="_blank" rel="noopener noreferrer" class="certificate-img">
+                    <img src="./img/sertifikat-pemrograman-java.jpg" alt="Sertifikat Pemrograman Java">
+                </a>
+                <div class="certificate-info">
+                    <h2>Pemrograman Java</h2>
+                    <p>Saya berhasil menyelesaikan kelas memulai Pemrograman Dengan Java di Dicoding pada 30 September 2025. Kelas ini membekali saya dengan pemahaman dasar bahasa Java, termasuk tipe data, OOP (Object-Oriented Programming), struktur kontrol, hingga penerapan logika dalam membangun program. Sertifikat ini menjadi bukti kompetensi saya dalam menggunakan Java sebagai bahasa pemrograman tingkat lanjut.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+  
+<section id="projects">
+    <div class="projects container">
+      <div class="projects-header">
+        <p class="projects-subtitle">MY WORK</p>
+        <h1 class="section-title">Featured Projects</h1>
+      </div>
+      <div class="all-projects">
+        <div class="project-item">
+          <div class="project-info">
+            <h1>Topeng Sidakarya</h1>
+            <h2>Website Galeri Budaya</h2>
+            <p>Sebuah proyek website yang bertujuan untuk melestarikan dan memperkenalkan budaya Topeng Sidakarya melalui galeri digital yang interaktif dan informatif.</p>
+            <a href="https://elia2005-egb.github.io/Topeng-Sidakrya1/#galeri" target="_blank" rel="noopener noreferrer" class="project-link">Klik di sini untuk melihat detail</a>
+          </div>
+          <div class="project-img">
+            <a href="https://elia2005-egb.github.io/Topeng-Sidakrya1/#galeri" target="_blank" rel="noopener noreferrer">
+              <img src="./img/proyek-topeng-sidakarya.jpg" alt="Proyek Website Topeng Sidakarya">
+            </a>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-info">
+            <h1>Analisis Access Point Ruijie</h1>
+            <h2>Studi Kasus Jaringan</h2>
+            <p>Dokumen analisis dan perencanaan mengenai pemasangan access point merek Ruijie di GOR Jinengdalem untuk mengoptimalkan jangkauan dan performa jaringan nirkabel.</p>
+            <a href="https://drive.google.com/file/d/1mWKfbRLNMXktjj-MQUjpeDKbiX6aHHh9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="project-link">Klik di sini untuk melihat detail</a>
+          </div>
+          <div class="project-img">
+            <a href="https://drive.google.com/file/d/1mWKfbRLNMXktjj-MQUjpeDKbiX6aHHh9/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <img src="./img/proyek-access-point.jpg" alt="Proyek Analisis Access Point">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<section id="about">
+    <div class="about container">
+      <div class="col-left">
+        <div class="about-img">
+          <img src="./img/img-2.png" alt="img">
+        </div>
+      </div>
+      <div class="col-right">
+        <h1 class="section-title">About <span>me</span></h1>
+        <h2>Let Me Introduce Myself</h2>
+        <p>Saya adalah seorang pengembang perangkat lunak yang bersemangat dengan keahlian dalam menciptakan aplikasi web modern dan responsif. Perjalanan saya dalam pengembangan web telah membekali saya dengan dasar yang kuat dalam HTML, CSS, dan JavaScript.</p>
+        <p>Saya percaya pada penulisan kode yang bersih dan efisien, serta dalam menciptakan antarmuka yang ramah pengguna untuk memberikan pengalaman pengguna yang luar biasa. Saya terus belajar dan beradaptasi dengan teknologi baru agar tetap mengikuti perkembangan tren industri.</p>
+        
+        <div class="skills-section">
+            <h3 class="skills-header">Technical Skills</h3>
+            <div class="skills-container">
+                <span class="skill-item">Python</span>
+                <span class="skill-item">HTML5</span>
+                <span class="skill-item">CSS</span>
+                <span class="skill-item">JavaScript</span>
+                <span class="skill-item">SQL</span>
+                <span class="skill-item">Java</span>
+            </div>
+        </div>
+        
+        <a href="./cv-elia-bukit.pdf" class="cta" download>Lihat CV</a>
+      </div>
+    </div>
+  </section>
+  
+<section id="contact">
+    <div class="contact container">
+      <div>
+        <h1 class="section-title">Contact <span>info</span></h1>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item">
+          <a href="https://wa.me/6285761245011" target="_blank" rel="noopener noreferrer">
+            <div class="icon"><img src="./img/icon-whatsapp.png" alt="Ikon WhatsApp"></div>
+            <div class="contact-info">
+              <h1>WhatsApp</h1>
+              <h2>+62 857-6124-5011</h2>
+            </div>
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="mailto:elia.gustanail@student.undiksha.ac.id" target="_blank">
+            <div class="icon"><img src="./img/icon-email.png" alt="Ikon Email"></div>
+            <div class="contact-info">
+              <h1>Email</h1>
+              <h2>elia.gustanail@student.undiksha.ac.id</h2>
+            </div>
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="https://www.google.com/maps/search/?api=1&query=Medan,+Sumatra+Utara" target="_blank" rel="noopener noreferrer">
+            <div class="icon"><img src="./img/icon-address.png" alt="Ikon Alamat"></div>
+            <div class="contact-info">
+              <h1>Address</h1>
+              <h2>Medan, Sumatra Utara</h2>
+            </div>
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="https://m.facebook.com/" target="_blank" rel="noopener noreferrer">
+            <div class="icon"><img src="./img/icon-facebook.png" alt="Ikon Facebook"></div>
+            <div class="contact-info">
+              <h1>Facebook</h1>
+              <h2>Elia Gustanail Bukit</h2>
+            </div>
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="https://www.instagram.com/eliagustanail15_25/" target="_blank" rel="noopener noreferrer">
+            <div class="icon"><img src="./img/icon-instagram.png" alt="Ikon Instagram"></div>
+            <div class="contact-info">
+              <h1>Instagram</h1>
+              <h2>@eliagustanail15_25</h2>
+            </div>
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="https://github.com/Elia2005-egb" target="_blank" rel="noopener noreferrer">
+            <div class="icon"><img src="./img/icon-github.png" alt="Ikon GitHub"></div>
+            <div class="contact-info">
+              <h1>GitHub</h1>
+              <h2>Elia2005-egb</h2>
+            </div>
+          </a>
+        </div>
+        <div class="contact-item">
+          <a href="https://www.linkedin.com/in/elia-gustanail-bukit-b71089388/" target="_blank" rel="noopener noreferrer">
+            <div class="icon"><img src="./img/icon-linkedin.png" alt="Ikon LinkedIn"></div>
+            <div class="contact-info">
+              <h1>LinkedIn</h1>
+              <h2>Elia Gustanail Bukit</h2>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+<section id="footer">
+    <div class="footer container">
+      <div class="brand">
+        <h1><span>E</span>lia <span>B</span>ukit</h1>
+      </div>
+      <h2>Your Complete Web Solution</h2>
+      <div class="social-icon">
+        <div class="social-item">
+          <a href="https://m.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="./img/icon-facebook.png" alt="Facebook Icon"></a>
+        </div>
+        <div class="social-item">
+          <a href="https://www.instagram.com/eliagustanail15_25/" target="_blank" rel="noopener noreferrer"><img src="./img/icon-instagram.png" alt="Instagram Icon"></a>
+        </div>
+        <div class="social-item">
+          <a href="https://github.com/Elia2005-egb" target="_blank" rel="noopener noreferrer"><img src="./img/icon-github.png" alt="GitHub Icon"></a>
+        </div>
+        <div class="social-item">
+          <a href="https://www.linkedin.com/in/elia-gustanail-bukit-b71089388/" target="_blank" rel="noopener noreferrer"><img src="./img/icon-linkedin.png" alt="LinkedIn Icon"></a>
+        </div>
+      </div>
+      <p>Copyright © 2025 Elia Bukit. All rights reserved</p>
+    </div>
+  </section>
+  
+<script src="./app.js"></script>
+</body>
+
+</html>
+
